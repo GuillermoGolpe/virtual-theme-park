@@ -32,4 +32,4 @@ The database starts empty. The `Datos/db` folder has SQL scripts with the schema
 
 ## Team
 
-Built by a team of three students at Universidad ORT Uruguay, including Guillermo Golpe Pini.
+Built at Universidad ORT Uruguay by Guillermo Golpe Pini, Federico Vareika and Felipe Lemos.
