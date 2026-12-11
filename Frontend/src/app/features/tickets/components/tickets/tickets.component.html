@@ -1,0 +1,18 @@
+<div class="container mt-4">
+
+  <ng-container *ngIf="!isBuying(); else showForm">
+    <app-list-tickets 
+      (buyTicket)="onBuy()">
+    </app-list-tickets>
+  </ng-container>
+
+  <ng-template #showForm>
+    <ng-container *ngIf="isBuying();">
+      <app-buy-ticket
+        (cancel)="onCancel()"
+        (bought)="onCancel()">
+      </app-buy-ticket>
+    </ng-container>
+  </ng-template>
+
+</div>

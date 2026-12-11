@@ -1,0 +1,95 @@
+<div *appHasRole="'Admin'" class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+            
+          <div class="position-relative mb-4">
+
+            <a routerLink="/list-users" 
+              class="btn btn-sm btn-outline-secondary position-absolute start-0 top-50 translate-middle-y">
+              <i class="bi bi-arrow-left"></i>
+            </a>
+
+            <h2 class="card-title text-center mb-0">
+              Crear Nuevo Usuario
+            </h2>
+          </div>
+
+          <div *ngIf="createSuccess()" class="alert alert-success">
+            Usuario creado con éxito!
+          </div>
+
+          <div *ngIf="createError()" class="alert alert-danger">
+            {{ errorMessage() }}
+          </div>
+
+          <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+            <div class="form-floating mb-3">
+              <input type="text" id="name" formControlName="name" class="form-control" placeholder="Nombre">
+              <label for="name">Nombre</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="text" id="lastName" formControlName="lastName" class="form-control" placeholder="Apellido">
+              <label for="lastName">Apellido</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="email" id="email" formControlName="email" class="form-control" placeholder="Email">
+              <label for="email">Email</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="password" id="password" formControlName="password" class="form-control" placeholder="Contraseña">
+              <label for="password">Contraseña</label>
+            </div>
+
+            <fieldset class="mb-3 border p-3 rounded">
+              <div class="form-check">
+                <input type="checkbox" id="isVisitor" formControlName="isVisitor" class="form-check-input">
+                <label for="isVisitor" class="form-check-label">Visitante</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" id="isOperator" formControlName="isOperator" class="form-check-input">
+                <label for="isOperator" class="form-check-label">Operador</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" id="isAdmin" formControlName="isAdmin" class="form-check-input">
+                <label for="isAdmin" class="form-check-label">Admin</label>
+              </div>
+            </fieldset>
+
+            <div *ngIf="isVisitorSelected">
+              <hr>
+              <h5 class="mb-3">Perfil de Visitante</h5>
+              
+              <div class="mb-3">
+                <label for="dateOfBirth" class="form-label">Fecha de Nacimiento</label>
+                <input type="date" id="dateOfBirth" formControlName="dateOfBirth" class="form-control">
+              </div>
+
+              <div class="form-floating mb-3">
+                <select id="membrshipType" formControlName="membrshipType" class="form-select">
+                  <option value="" disabled>Seleccione un tipo...</option>
+                  <option *ngFor="let type of membershipTypes" [value]="type">
+                    {{ type }}
+                  </option>
+                </select>
+                <label for="membrshipType">Tipo de Membresía</label>
+              </div>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" [disabled]="userForm.invalid" class="btn btn-primary btn-lg">
+                Crear Usuario
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

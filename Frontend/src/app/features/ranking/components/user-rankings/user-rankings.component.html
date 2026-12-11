@@ -1,0 +1,73 @@
+<div *appHasRole="'Admin'" class="container my-4">
+
+  <div class="card shadow-sm">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Ranking Diario</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div *ngIf="ranking$ | async as ranking; else loadingOrError">
+
+        <div *ngIf="ranking.length > 0; else noRanking">
+          
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" style="width: 5rem;"></th>
+                  <th scope="col">Visitante</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Puntos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of ranking; let i = index">
+                  <td>
+                    <span class="badge bg-primary rounded-pill fs-6">
+                      {{ i + 1 }}
+                    </span>
+                  </td>
+                  <td>
+                    <strong>{{ item.firstName }} {{ item.lastName }}</strong>
+                  </td>
+                  <td>
+                    <span class="badge bg-secondary">
+                      {{ item.email }}
+                    </span>
+                  </td>
+                  <td>
+                    <strong>{{ item.points }}</strong>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <ng-template #noRanking>
+          <div class="alert alert-info mb-0">
+            No hay datos en el ranking por hoy.
+          </div>
+        </ng-template>
+      </div>
+
+      <ng-template #loadingOrError>
+        <div *ngIf="loading(); else errorState">
+          <div class="d-flex justify-content-center my-5">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Cargando...</span>
+            </div>
+          </div>
+        </div>
+        <ng-template #errorState>
+          <div *ngIf="error()" class="alert alert-danger mb-0">
+            {{ error() }}
+          </div>
+        </ng-template>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

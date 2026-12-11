@@ -1,0 +1,51 @@
+<app-validation-modal
+  [result]="validationResult$ | async"
+  (close)="closeModal()">
+</app-validation-modal>
+
+<div *appHasRole="'Operator'" class="container mt-4 mb-5">
+  
+  <h2 class="mb-4">Control de Acceso</h2>
+
+  <app-alert 
+    type="danger" 
+    [message]="errorMessage$ | async" 
+    (dismiss)="errorMessage$.next(null)">
+  </app-alert>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Seleccionar Atracción</h5>
+      <label for="attractionSelect" class="form-label">Atracción a controlar:</label>
+      <select id="attractionSelect" 
+              class="form-select form-select-lg"
+              [ngModel]="selectedAttractionId | async"
+              (change)="onAttractionChange($event)">
+        <option value="" disabled>Seleccione una atracción...</option>
+        <option *ngFor="let att of attractions$ | async" [value]="att.id">
+          {{ att.name }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="(selectedAttractionId | async) as id">
+    
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <app-aforo-display [details]="selectedAttractionDetails$ | async">
+        </app-aforo-display>
+      </div>
+
+      <div class="col-lg-5">
+        <app-scanner-form
+          [isLoading]="isLoading$ | async"
+          [attractionSelected]="!!(selectedAttractionId | async)"
+          (validateToken)="onValidateToken($event)">
+        </app-scanner-form>
+      </div>
+    </div>
+
+  </div>
+
+  </div>

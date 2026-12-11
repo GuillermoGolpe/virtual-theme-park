@@ -1,0 +1,94 @@
+<div *appHasRole="'Visitor'" class="container mt-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-5">
+      <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+          <div class="position-relative mb-4">
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary position-absolute start-0 top-50 translate-middle-y"
+                    (click)="cancelBuy()">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <h2 class="card-title text-center mb-0">
+              Comprar Entrada
+            </h2>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"><strong>Tipo de entrada</strong></label>
+            <div class="d-flex gap-3">
+              <button 
+                class="btn"
+                [class.btn-primary]="ticketType() === 'general'"
+                [class.btn-outline-primary]="ticketType() !== 'general'"
+                (click)="setType('general')">
+                Admision General
+              </button>
+
+              <button 
+                class="btn"
+                [class.btn-primary]="ticketType() === 'event'"
+                [class.btn-outline-primary]="ticketType() !== 'event'"
+                (click)="setType('event')">
+                Evento Especial
+              </button>
+            </div>
+          </div>
+
+          <div 
+            *ngIf="ticketType() === 'general'" 
+            class="mb-3">
+            <label class="form-label"><strong>Fecha</strong></label>
+
+            <input 
+              type="date"
+              class="form-control"
+              [(ngModel)]="selectedDateModel"
+              (ngModelChange)="onDateSelected(selectedDateModel)">
+          </div>
+
+          <div *ngIf="ticketType() === 'event'" class="mb-3">
+            <label class="form-label"><strong>Elegir Evento</strong></label>
+
+            <select 
+              class="form-select"
+              [(ngModel)]="selectedEventModel"
+              (ngModelChange)="selectedEvent.set(selectedEventModel)">
+              
+              <option [ngValue]="null">-- Elegir Evento --</option>
+
+              <option *ngFor="let e of events()" [ngValue]="e">
+                {{ e.name }} — {{ e.date | date:'mediumDate' }} — ${{ e.additionalCost }}
+              </option>
+            </select>
+
+            <div *ngIf="events().length === 0" class="text-muted mt-2">
+              No hay eventos disponibles.
+            </div>
+          </div>
+
+          <hr />
+
+          <div *ngIf="error()" class="alert alert-danger">
+            {{ error() }}
+          </div>
+
+          <div *ngIf="success()" class="alert alert-success">
+            {{ success() }}
+          </div>
+
+          <button 
+            class="btn btn-success"
+            (click)="buy()"
+            [disabled]="loading() || !canBuy() || successLock()">
+            {{ loading() ? 'Procesando...' : 'Comprar Entrada' }}
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

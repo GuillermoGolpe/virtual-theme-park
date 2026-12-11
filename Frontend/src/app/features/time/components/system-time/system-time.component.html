@@ -1,0 +1,75 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      
+      <app-alert 
+        type="success" 
+        [message]="successMessage$ | async" 
+        (dismiss)="successMessage$.next(null)">
+      </app-alert>
+      <app-alert 
+        type="danger" 
+        [message]="errorMessage$ | async" 
+        (dismiss)="errorMessage$.next(null)">
+      </app-alert>
+
+      <div class="card shadow-sm text-center">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0"><i class="bi bi-clock-history me-2"></i>Configuración de Hora</h4>
+        </div>
+        
+        <div class="card-body p-4">
+          
+          <div class="mb-4">
+            <h6 class="text-muted text-uppercase small">Fecha y Hora Actual del Sistema</h6>
+            <h2 class="display-6 fw-bold text-primary my-3">
+              {{ currentTime$ | async }}
+            </h2>
+          </div>
+
+          <hr class="my-4">
+
+          <form [formGroup]="timeForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3 text-start">
+              <label for="newTime" class="form-label fw-bold">Establecer Nueva Fecha</label>
+              
+              <input type="text" 
+                     id="newTime" 
+                     class="form-control form-control-lg"
+                     formControlName="newTime"
+                     placeholder="YYYY-MM-DDTHH:MM"
+                     [class.is-invalid]="timeForm.get('newTime')?.invalid && timeForm.get('newTime')?.touched">
+              
+              <div class="form-text text-muted mt-2">
+                <i class="bi bi-info-circle me-1"></i>
+                Formato requerido: <strong>YYYY-MM-DDTHH:MM</strong><br>
+                Ejemplo: <code>2025-09-02T14:45</code>
+              </div>
+
+              <div *ngIf="timeForm.get('newTime')?.errors?.['pattern'] && timeForm.get('newTime')?.touched" 
+                   class="invalid-feedback">
+                El formato es incorrecto. Debe ser exactamente YYYY-MM-DDTHH:MM (incluyendo la 'T').
+              </div>
+              <div *ngIf="timeForm.get('newTime')?.errors?.['required'] && timeForm.get('newTime')?.touched" 
+                   class="invalid-feedback">
+                La fecha es obligatoria.
+              </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg mt-3" 
+                    [disabled]="timeForm.invalid || (isLoading$ | async)">
+              <span *ngIf="isLoading$ | async" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              {{ (isLoading$ | async) ? 'Actualizando...' : 'Confirmar Nueva Fecha' }}
+            </button>
+          </form>
+
+        </div>
+        <div class="card-footer text-muted small bg-light">
+          Nota: Esta configuración afecta a todos los cálculos de puntajes, ranking e incidencias del sistema.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

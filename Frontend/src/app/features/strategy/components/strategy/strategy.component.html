@@ -1,0 +1,66 @@
+<div *appHasRole="'Admin'" class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+      <app-alert type="success" [message]="successMessage$ | async" (dismiss)="successMessage$.next(null)"></app-alert>
+      <app-alert type="danger" [message]="errorMessage$ | async" (dismiss)="errorMessage$.next(null)"></app-alert>
+
+      <div class="card shadow-sm text-center">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0"><i class="bi bi-bar-chart-line-fill me-2"></i>Gestión de Puntuación</h4>
+        </div>
+        
+        <div class="card-body p-4">
+          
+          <div class="mb-4">
+            <h6 class="text-muted text-uppercase small">Estrategia Activa Actual</h6>
+            
+            <div *ngIf="isLoading$ | async; else strategyInfo">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+              </div>
+            </div>
+            
+            <ng-template #strategyInfo>
+              <h2 class="display-6 fw-bold text-primary my-3">
+                {{ (activeStrategy$ | async)?.name || 'No definida' }}
+              </h2>
+            </ng-template>
+          </div>
+
+          <hr class="my-4">
+
+          <form [formGroup]="strategyForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3 text-start">
+              <label for="strategyId" class="form-label fw-bold">Cambiar Estrategia Activa</label>
+              
+              <select id="strategyId" 
+                      class="form-select form-select-lg" 
+                      formControlName="strategyId"
+                      [class.is-invalid]="strategyForm.get('strategyId')?.invalid && strategyForm.get('strategyId')?.touched">
+                <option value="" disabled>Seleccione una estrategia...</option>
+                
+                <option *ngFor="let strategy of allStrategies$ | async" [value]="strategy.id">
+                  {{ strategy.name }}
+                </option>
+              </select>
+              
+              <div *ngIf="strategyForm.get('strategyId')?.invalid && strategyForm.get('strategyId')?.touched" 
+                   class="invalid-feedback">
+                Debe seleccionar una estrategia.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg mt-3" 
+                    [disabled]="strategyForm.invalid || (isSubmitting$ | async) || (isLoading$ | async)">
+              <span *ngIf="isSubmitting$ | async" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              {{ (isSubmitting$ | async) ? 'Actualizando...' : 'Confirmar cambio' }}
+            </button>
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

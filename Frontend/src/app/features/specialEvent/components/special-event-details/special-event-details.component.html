@@ -1,0 +1,77 @@
+<app-validation-modal
+  [result]="validationResult$ | async"
+  (close)="closeModal()">
+</app-validation-modal>
+
+<div class="container my-4">
+
+  <button class="btn btn-outline-secondary mb-3" (click)="onBack()">
+    <i class="bi bi-arrow-left"></i>
+  </button>
+
+  <div class="card shadow-sm" *ngIf="event() as e">
+
+    <div class="card-header bg-light">
+      <h4 class="mb-0">{{ e.name }}</h4>
+    </div>
+
+    <div class="card-body">
+
+      <p><strong>Fecha:</strong> {{ e.date | date:'fullDate' }}</p>
+      <p><strong>Costo Adicional:</strong> ${{ e.additionalCost }}</p>
+      <p><strong>Capacidad:</strong> {{ e.capacity }}</p>
+
+      <hr>
+
+      <h5 class="mb-3">Atracciones del Evento</h5>
+
+      <div class="dropdown mb-3">
+        <button class="btn btn-success dropdown-toggle"
+                type="button"
+                (click)="toggleDropdown()">
+          Agregar Atraccion
+        </button>
+
+        <ul class="dropdown-menu show" *ngIf="dropdownOpen()">
+          <li *ngFor="let a of availableAttractions()">
+            <button class="dropdown-item" (click)="addAttraction(a.id)">
+              {{ a.name }}
+            </button>
+          </li>
+
+          <li *ngIf="availableAttractions().length === 0">
+            <span class="dropdown-item disabled text-muted">
+              No hay atracciones disponibles.
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div *ngIf="eventAttractions().length > 0; else noAttractions">
+
+        <div *ngFor="let a of eventAttractions()" class="border rounded p-3 mb-2">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <strong>{{ a.name }}</strong>
+              <div class="text-muted">
+                Capacidad: {{ a.capacity }}
+              </div>
+            </div>
+
+            <button class="btn btn-outline-danger btn-sm"
+                    (click)="removeAttraction(a.id)">
+              Remover
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <ng-template #noAttractions>
+        <p class="text-muted">This event has no attractions yet.</p>
+      </ng-template>
+
+    </div>
+  </div>
+
+</div>

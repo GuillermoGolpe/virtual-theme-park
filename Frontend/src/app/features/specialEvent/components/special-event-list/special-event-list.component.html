@@ -1,0 +1,107 @@
+<div class="container my-4">
+
+  <div class="card shadow-sm">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Eventos Especiales</h5>
+
+      <button class="btn btn-primary" (click)="onCreate()">
+        Nuevo evento
+      </button>
+    </div>
+
+    <div class="card-body">
+
+      <div *ngIf="events$ | async as events; else loading">
+
+        <div *ngIf="events.length > 0; else noEvents">
+
+          <div ngbAccordion>
+
+            <div ngbAccordionItem *ngFor="let e of events; trackBy: trackById" [collapsed]="true">
+
+              <h2 ngbAccordionHeader>
+                <button ngbAccordionButton>
+
+                  <div class="d-flex justify-content-between align-items-center w-100 pe-3">
+
+                    <div class="d-flex align-items-center">
+                      <strong>{{ e.name }}</strong>
+                      <span class="badge bg-secondary ms-2">
+                        {{ e.date | date:'mediumDate' }}
+                      </span>
+                    </div>
+
+                    <span class="badge bg-success">
+                      Programado
+                    </span>
+
+                  </div>
+
+                </button>
+              </h2>
+
+              <div ngbAccordionCollapse>
+                <div ngbAccordionBody>
+
+                  <div class="row align-items-center">
+
+                    <div class="col-md-8">
+                      <ul class="list-unstyled mb-0">
+
+                        <li>
+                          <strong>Fecha:</strong>
+                          <span class="ms-2">{{ e.date | date:'fullDate' }}</span>
+                        </li>
+
+                        <li class="mt-1">
+                          <strong>Costo adicional:</strong>
+                          <span class="ms-2">${{ e.additionalCost }}</span>
+                        </li>
+
+                        <li class="mt-1">
+                          <strong>Cupos disponibles:</strong>
+                          <span class="ms-2">{{ e.capacity }}</span>
+                        </li>
+
+                      </ul>
+                    </div>
+
+                    <div class="col-md-4 text-md-end">
+                      <button class="btn btn-outline-secondary btn-sm me-2"
+                        (click)="onView(e)">
+                        See attractions
+                      </button>
+                      <button
+                        class="btn btn-sm btn-outline-danger"
+                        (click)="deleteEvent(e)">
+                        Eliminar
+                      </button>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noEvents>
+          <div class="alert alert-info mb-0">
+            No se encontraron eventos especiales.
+          </div>
+        </ng-template>
+
+      </div>
+
+      <ng-template #loading>
+        <div class="d-flex justify-content-center my-5">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div *appHasRole="'Admin'" class="container mt-4">
+
+  <ng-container
+    *ngIf="!isCreating() && !isViewingDetails(); else otherState">
+
+    <app-special-event-list
+      (createEvent)="onCreate()"
+      (viewEvent)="onViewEvent($event)">
+    </app-special-event-list>
+
+  </ng-container>
+
+  <ng-template #otherState>
+
+    <ng-container *ngIf="isCreating(); else detailsBlock">
+      <app-create-special-event
+        (cancel)="onCancel()"
+        (created)="onCancel()">
+      </app-create-special-event>
+    </ng-container>
+
+    <ng-template #detailsBlock>
+      <app-special-event-details
+        [eventId]="selectedEventId()!"
+        (back)="onBackToList()">
+      </app-special-event-details>
+    </ng-template>
+
+  </ng-template>
+
+</div>

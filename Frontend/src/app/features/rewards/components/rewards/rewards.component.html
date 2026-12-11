@@ -1,0 +1,16 @@
+<div class="container mt-4">
+
+  <ng-container *ngIf="!isCreating(); else showForm">
+    <app-rewards-list 
+      (createReward)="onCreate()" />
+  </ng-container>
+
+  <ng-template #showForm>
+    <ng-container *ngIf="isCreating();">
+      <app-create-reward
+        (cancel)="onCancel()"
+        (created)="onCancel()" />
+    </ng-container>
+  </ng-template>
+
+</div>

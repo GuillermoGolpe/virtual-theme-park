@@ -1,0 +1,62 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+          <div class="position-relative mb-4">
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary position-absolute start-0 top-50 translate-middle-y"
+                    (click)="onBack()">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <h2 class="text-center mb-0">Nuevo Evento Especial</h2>
+          </div>
+
+          <div *ngIf="success()" class="alert alert-success">
+            Evento creado con éxito.
+          </div>
+
+          <div *ngIf="error()" class="alert alert-danger">
+            No se pudo crear el evento.
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+            <div class="form-floating mb-3">
+              <input id="name" type="text" class="form-control"
+                     formControlName="name" placeholder="Nombre">
+              <label for="name">Nombre</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input id="additionalCost" type="number" class="form-control"
+                     formControlName="additionalCost" placeholder="Costo adicional">
+              <label for="additionalCost">Costo adicional</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input id="capacity" type="number" class="form-control"
+                     formControlName="capacity" placeholder="Capacidad">
+              <label for="capacity">Capacidad</label>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input id="date" type="datetime-local" class="form-control"
+                     formControlName="date" placeholder="Fecha">
+              <label for="date">Fecha</label>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button class="btn btn-primary btn-lg" type="submit"
+                      [disabled]="form.invalid || isSubmitting()">
+                Crear evento
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

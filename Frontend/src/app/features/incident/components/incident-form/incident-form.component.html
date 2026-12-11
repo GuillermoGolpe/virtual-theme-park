@@ -1,0 +1,45 @@
+<div class="card shadow-sm border-danger">
+  <div class="card-header bg-danger text-white">
+    <h5 class="mb-0">Reportar Nueva Incidencia</h5>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="incidentForm" (ngSubmit)="onSubmit()">
+      
+      <div class="mb-3">
+        <label for="attractionId" class="form-label">Atracción Afectada</label>
+        <select id="attractionId" 
+                class="form-select" 
+                formControlName="attractionId"
+                [class.is-invalid]="incidentForm.get('attractionId')?.invalid && incidentForm.get('attractionId')?.touched">
+          <option value="" disabled>Seleccione una atracción...</option>
+          <option *ngFor="let att of attractions" [value]="att.id">
+            {{ att.name }}
+          </option>
+        </select>
+        <div *ngIf="incidentForm.get('attractionId')?.invalid && incidentForm.get('attractionId')?.touched" 
+             class="invalid-feedback">
+          Debe seleccionar una atracción.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Descripción de la Falla</label>
+        <textarea id="description" 
+                  class="form-control" 
+                  rows="4" 
+                  formControlName="description"
+                  placeholder="Ej: Falla mecánica en el sistema de frenos."
+                  [class.is-invalid]="incidentForm.get('description')?.invalid && incidentForm.get('description')?.touched"></textarea>
+        <div *ngIf="incidentForm.get('description')?.invalid && incidentForm.get('description')?.touched" 
+             class="invalid-feedback">
+          La descripción es obligatoria.
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-danger w-100" [disabled]="incidentForm.invalid || isLoading || !attractions || attractions.length === 0">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        {{ isLoading ? 'Reportando...' : 'Reportar Incidencia' }}
+      </button>
+    </form>
+  </div>
+</div>

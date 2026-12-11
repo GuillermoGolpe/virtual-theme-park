@@ -1,0 +1,94 @@
+<div *appHasRole="'Admin'" class="container my-4">
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Atracciones</h5>
+      
+      <div>
+        <a routerLink="/reports" class="btn btn-outline-info me-2">
+          <i class="bi bi-calendar-range"></i> Ver Reporte General
+        </a>
+        <button class="btn btn-primary" (click)="create()">
+          <i class="bi bi-plus-circle"></i> Nueva atracción
+        </button>
+      </div>
+    </div>
+    
+    <div class="card-body">
+      <div *ngIf="attractions$ | async as attractions; else loading">
+        <div *ngIf="attractions.length > 0; else noAttractions">
+          <div ngbAccordion>
+            <div ngbAccordionItem *ngFor="let a of attractions; trackBy: trackById" [collapsed]="true">
+              <h2 ngbAccordionHeader>
+                <button ngbAccordionButton>
+                  <div class="d-flex justify-content-between align-items-center w-100 pe-3">
+                    <div class="d-flex align-items-center">
+                      <strong>{{ a.name }}</strong>
+                      <span class="badge bg-secondary ms-2 me-1">{{ a.type }}</span>
+                    </div>
+                    <div *ngIf="a.activeIncidents.length > 0; else operational">
+                      <span class="badge bg-danger">Fuera de Servicio</span>
+                    </div>
+                    <ng-template #operational>
+                      <span class="badge bg-success">Operativa</span>
+                    </ng-template>
+                  </div>
+                </button>
+              </h2>
+              <div ngbAccordionCollapse>
+                <div ngbAccordionBody>
+                  <ng-template>
+                    <div class="row align-items-center">
+                      <div class="col-md-8">
+                        <ul class="list-unstyled mb-0">
+                          <li>
+                            <strong>Capacidad:</strong>
+                            <span class="ms-2">{{ a.capacity }}</span>
+                          </li>
+                          <li class="mt-1">
+                            <strong>Visitantes Ahora:</strong>
+                            <span class="ms-2">{{ a.visitorCount }}</span>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="col-md-4 text-md-end">
+                        <button 
+                          class="btn btn-sm btn-outline-secondary me-2" 
+                          (click)="edit(a)">
+                          Editar
+                        </button>
+                        <button 
+                          class="btn btn-sm btn-outline-danger"
+                          (click)="delete(a)">
+                          Eliminar
+                        </button>
+                      </div>
+                    </div>
+                    <div *ngIf="a.activeIncidents.length > 0" class="mt-3">
+                      <hr>
+                      <h5>Detalle de Estado</h5>
+                      <div class="alert alert-warning mb-0">
+                        Esta atracción tiene <strong>{{ a.activeIncidents.length }}</strong> incidente(s) activo(s).
+                      </div>
+                    </div>
+                  </ng-template>
+                </div>  
+              </div>
+            </div>
+          </div>
+        </div>
+        <ng-template #noAttractions>
+          <div class="alert alert-info mb-0">
+            No se encontraron atracciones.
+          </div>
+        </ng-template>
+      </div>
+      <ng-template #loading>
+        <div class="d-flex justify-content-center my-5">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

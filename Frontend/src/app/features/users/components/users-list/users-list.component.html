@@ -1,0 +1,106 @@
+<div *appHasRole="'Admin'" class="container my-4">
+
+  <div class="card shadow-sm">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Usuarios</h5>
+      <a routerLink="/create-user" class="btn btn-primary">
+        Crear nuevo usuario
+      </a>
+    </div>
+
+    <div class="card-body">
+
+      <div *ngIf="users$ | async as users; else loading">
+
+        <div *ngIf="users.length > 0; else noUsers">
+
+          <div ngbAccordion>
+            <div ngbAccordionItem *ngFor="let user of users; let i = index" [collapsed]="true">
+              
+              <h2 ngbAccordionHeader>
+                <button ngbAccordionButton>
+                  <div class="d-flex justify-content-between align-items-center w-100 pe-3">
+                    
+                    <div class="d-flex align-items-center">
+                      <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+                      
+                      <span *ngIf="user.isAdmin" class="badge bg-danger ms-2 me-1">Admin</span>
+                      <span *ngIf="user.isOperator" class="badge bg-info ms-2 me-1">Operador</span>
+                      <span *ngIf="user.isVisitor" class="badge bg-success ms-2 me-1">Visitante</span>
+                    </div>
+                    
+                    <span class="text-muted">{{ user.email }}</span>
+                  </div>
+                </button>
+              </h2>
+
+              <div ngbAccordionCollapse>
+
+                <div ngbAccordionBody>
+
+                  <ng-template>
+
+                    <div class="mt-1">
+                      <strong>ID de Usuario:</strong>
+                      <span class="ms-2 font-monospace bg-light p-2 rounded"
+                        style="font-size: 0.85em;">
+                        {{ user.id }}
+                      </span>
+                    </div>
+
+                    <div class="mt-3">
+                      <strong>ID NFC:</strong>
+                      <span class="ms-2 font-monospace bg-light p-2 rounded"
+                        style="font-size: 0.85em;">
+                        {{ user.nfc }}
+                      </span>
+                    </div>
+
+                    <div *ngIf="user.visitorProfile" class="mt-3">
+                      <hr>
+                      <h5>Detalles de Visitante</h5>
+                      <div class="row">
+                        <div class="col-sm-6">
+                          <strong>Membresía:</strong>
+                          <span class="badge bg-secondary ms-2">{{ user.visitorProfile.membership }}</span>
+                        </div>
+                        <div class="col-sm-6">
+                          <strong>Fecha de Nacimiento:</strong>
+                          <span class="ms-2">{{ user.visitorProfile.birthDate | date:'dd/MM/yyyy' }}</span>
+                        </div>
+                      </div>
+                      <div class="mt-2">
+                        <strong>Atracción Actual:</strong>
+                        <span class="ms-2 font-monospace bg-light p-2 rounded">
+                          {{ user.visitorProfile.currentAttractionId || 'Ninguna' }}
+                        </span>
+                      </div>
+                    </div>
+
+                  </ng-template>
+                </div> 
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noUsers>
+          <div class="alert alert-info mb-0">
+            No se encontraron usuarios.
+          </div>
+        </ng-template>
+      </div>
+
+      <ng-template #loading>
+        <div class="d-flex justify-content-center my-5">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+</div>

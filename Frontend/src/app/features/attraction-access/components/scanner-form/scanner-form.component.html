@@ -1,0 +1,53 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h5 class="mb-0">Control de Acceso (Escáner)</h5>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="scannerForm" (ngSubmit)="onSubmit()">
+      
+      <div class="mb-3">
+        <label class="form-label">Tipo de Identificador</label>
+        <div class="btn-group w-100" role="group">
+          <input type="radio" class="btn-check" formControlName="tokenType" id="type-qr" value="QR" autocomplete="off">
+          <label class="btn btn-outline-primary" for="type-qr">
+            <i class="bi bi-qr-code-scan"></i> Ticket (QR)
+          </label>
+
+          <input type="radio" class="btn-check" formControlName="tokenType" id="type-nfc" value="NFC" autocomplete="off">
+          <label class="btn btn-outline-info" for="type-nfc">
+            <i class="bi bi-person-badge"></i> Pulsera (NFC/ID)
+          </label>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="token" class="form-label">
+          {{ scannerForm.get('tokenType')?.value === 'QR' ? 'Código de Ticket (QR)' : 'ID de Pulsera (NFC)' }}
+        </label>
+
+        <input type="text" 
+               class="form-control form-control-lg" 
+               id="token"
+               formControlName="token"
+               [placeholder]="scannerForm.get('tokenType')?.value === 'QR' ? 'Escanee el QR del ticket...' : 'Acerque la pulsera NFC...'"
+               [class.is-invalid]="scannerForm.get('token')?.invalid && scannerForm.get('token')?.touched"
+               [disabled]="!attractionSelected">
+               
+        <div *ngIf="scannerForm.get('token')?.invalid && scannerForm.get('token')?.touched"
+             class="invalid-feedback">
+          Debe ingresar un GUID válido (36 caracteres).
+        </div>
+        <small *ngIf="!attractionSelected" class="form-text text-muted">
+          Debe seleccionar una atracción primero.
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 btn-lg" 
+              [disabled]="scannerForm.invalid || isLoading || !attractionSelected">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        {{ isLoading ? 'Validando...' : 'Validar Ingreso' }}
+      </button>
+
+    </form>
+  </div>
+</div>

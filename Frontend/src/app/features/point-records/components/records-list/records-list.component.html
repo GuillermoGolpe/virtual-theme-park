@@ -1,0 +1,97 @@
+<div *appHasRole="['Visitor']" class="container my-4">
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Historial de puntos</h5>
+    </div>
+    <div class="card-body">
+      <div *ngIf="records$ | async as records; else loading">
+        <div *ngIf="records.length > 0; else noRecords">
+
+          <div ngbAccordion>
+            <div ngbAccordionItem *ngFor="let r of records;" [collapsed]="true">
+              
+              <h2 ngbAccordionHeader>
+                <button ngbAccordionButton>
+                  
+                  <div *ngIf="r.type === 'income'"
+                       class="d-flex justify-content-between align-items-center w-100 pe-3">
+                    <div class="d-flex align-items-center">
+                      <strong>{{ r.attractionName }}</strong>
+                      <span class="badge bg-primary ms-2 me-1"> Ingreso </span>
+                    </div>
+                    <div>
+                      <span class="badge bg-success">{{ r.points }} puntos</span>
+                    </div>
+                  </div>
+
+                  <div *ngIf="r.type === 'expense'"
+                       class="d-flex justify-content-between align-items-center w-100 pe-3">
+                    <div class="d-flex align-items-center">
+                      <strong>{{ r.rewardName }}</strong>
+                      <span class="badge bg-primary ms-2 me-1"> Gasto </span>
+                    </div>
+                    <div>
+                      <span class="badge bg-danger">{{ -r.points }} puntos</span>
+                    </div>
+                  </div>
+
+                </button>
+              </h2>
+
+              <div ngbAccordionCollapse>
+                <div ngbAccordionBody>
+                  <ng-template>
+                    
+                    <div *ngIf="r.type === 'income'">
+                      <ul class="list-unstyled mb-0">
+                        <li>
+                          <strong>Fecha y Hora:</strong>
+                          <span class="ms-2">{{ r.time | date:'dd/MM/yyyy HH:mm' }}</span>
+                        </li>
+                        <li class="mt-1">
+                          <strong>Estrategia de Puntos:</strong>
+                          <span class="ms-2">{{ r.activeStrategy }}</span>
+                        </li>
+                        <li *ngIf="r.specialEventName" class="mt-1">
+                          <strong>Evento Especial:</strong>
+                          <span class="ms-2">{{ r.specialEventName }}</span>
+                        </li>
+                      </ul>
+                    </div>
+              
+                    <div *ngIf="r.type === 'expense'">
+                      <ul class="list-unstyled mb-0">
+                        <li>
+                          <strong>Fecha y Hora:</strong>
+                          <span class="ms-2">{{ r.time | date:'dd/MM/yyyy HH:mm' }}</span>
+                        </li>
+                        <li class="mt-1">
+                          <strong>ID de Canje:</strong>
+                          <span class="ms-2 font-monospace" style="font-size: 0.85em;">{{ r.rewardId }}</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                  </ng-template>
+                </div>  
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <ng-template #noRecords>
+          <div class="alert alert-info mb-0">
+            No se encontro historial de puntaje.
+          </div>
+        </ng-template>
+      </div>
+      <ng-template #loading>
+        <div class="d-flex justify-content-center my-5">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

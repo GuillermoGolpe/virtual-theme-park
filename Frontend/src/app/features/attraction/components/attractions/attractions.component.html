@@ -1,0 +1,28 @@
+<div class="container mt-4">
+
+  <ng-container *ngIf="!selectedAttraction() && !isCreating(); else showForm">
+    <app-attraction-list 
+        (editAttraction)="onEdit($event)"
+        (createAttraction)="onCreate()">
+    </app-attraction-list>
+  </ng-container>
+
+    <ng-template #showForm>
+    <ng-container *ngIf="isCreating(); else modifyForm">
+      <app-create-attraction
+        (cancel)="onCancel()"
+        (created)="onCancel()">
+      </app-create-attraction>
+    </ng-container>
+
+    <ng-template #modifyForm>
+    <app-modify-attraction
+        *ngIf="selectedAttraction()" 
+        [attraction]="selectedAttraction()"
+        (cancel)="onCancel()"
+        (saved)="onCancel()">
+    </app-modify-attraction>
+  </ng-template>
+  </ng-template>
+
+</div>

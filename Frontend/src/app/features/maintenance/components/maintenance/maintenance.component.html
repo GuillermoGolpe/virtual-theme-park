@@ -1,0 +1,96 @@
+<div *appHasRole="'Admin'" class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+
+      <app-alert 
+        type="success" 
+        [message]="successMessage$ | async" 
+        (dismiss)="successMessage$.next(null)">
+      </app-alert>
+      <app-alert 
+        type="danger" 
+        [message]="errorMessage$ | async" 
+        (dismiss)="errorMessage$.next(null)">
+      </app-alert>
+
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0"><i class="bi bi-calendar-plus me-2"></i>Programar Mantenimiento Preventivo</h4>
+        </div>
+        
+        <div class="card-body p-4">
+          
+          <form [formGroup]="maintenanceForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+              
+              <div class="col-12">
+                <label for="attractionId" class="form-label fw-bold">Atracción</label>
+                <select id="attractionId" 
+                        class="form-select form-select-lg" 
+                        formControlName="attractionId"
+                        [class.is-invalid]="maintenanceForm.get('attractionId')?.invalid && maintenanceForm.get('attractionId')?.touched">
+                  <option value="" disabled>Seleccione una atracción...</option>
+                  <option *ngFor="let att of attractions$ | async" [value]="att.id">
+                    {{ att.name }}
+                  </option>
+                </select>
+                <div *ngIf="maintenanceForm.get('attractionId')?.invalid && maintenanceForm.get('attractionId')?.touched" 
+                     class="invalid-feedback">
+                  Debe seleccionar una atracción.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="date" class="form-label fw-bold">Fecha y Hora de Inicio</label>
+                <input type="datetime-local" 
+                       id="date" 
+                       class="form-control" 
+                       formControlName="date"
+                       [class.is-invalid]="maintenanceForm.get('date')?.invalid && maintenanceForm.get('date')?.touched">
+                <div *ngIf="maintenanceForm.get('date')?.invalid && maintenanceForm.get('date')?.touched" 
+                     class="invalid-feedback">
+                  La fecha es obligatoria.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="duration" class="form-label fw-bold">Duración (en horas)</label>
+                <input type="number" 
+                       id="duration" 
+                       class="form-control" 
+                       formControlName="duration"
+                       [class.is-invalid]="maintenanceForm.get('duration')?.invalid && maintenanceForm.get('duration')?.touched">
+                <div *ngIf="maintenanceForm.get('duration')?.invalid && maintenanceForm.get('duration')?.touched" 
+                     class="invalid-feedback">
+                  La duración debe ser de al menos 1 hora.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label for="description" class="form-label fw-bold">Descripción</label>
+                <textarea id="description" 
+                          class="form-control" 
+                          rows="3" 
+                          formControlName="description"
+                          placeholder="Ej: Revisión de sistema hidráulico."
+                          [class.is-invalid]="maintenanceForm.get('description')?.invalid && maintenanceForm.get('description')?.touched"></textarea>
+                <div *ngIf="maintenanceForm.get('description')?.invalid && maintenanceForm.get('description')?.touched" 
+                     class="invalid-feedback">
+                  La descripción es obligatoria.
+                </div>
+              </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg mt-4" 
+                    [disabled]="maintenanceForm.invalid || (isLoading$ | async)">
+              <span *ngIf="isLoading$ | async" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              {{ (isLoading$ | async) ? 'Programando...' : 'Programar Mantenimiento' }}
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

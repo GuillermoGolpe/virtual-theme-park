@@ -1,0 +1,62 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2017-latest
+    container_name: ParqueTematicoDA2Db
+    environment:
+      MSSQL_SA_PASSWORD: "Password1"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - db-data:/var/opt/mssql/data
+    networks:
+      - app-network
+
+  api:
+    container_name: parque-tematico-api
+    build:
+      context: Backend/.
+      dockerfile: Dockerfile
+    environment:
+      TZ: America/Montevideo
+      # Database connection
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=ParqueTematicoVirtual;User=sa;Password=Password1;TrustServerCertificate=true;"
+
+      # JWT Configuration
+      Jwt__Key: KEY_WHICH_IS_VERY_LONG_AND_COMPLEX
+      Jwt__Issuer: http://localhost:8080
+      Jwt__Audience: http://localhost:8080
+
+      # ASP.NET Core settings
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Production
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sqlserver
+    networks:
+      - app-network
+    volumes:
+      - ./Plugins:/Plugins
+
+  ui:
+    container_name: parque-tematico-ui
+    build:
+      context: Frontend/.
+      dockerfile: Dockerfile
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+    networks:
+      - app-network
+    environment:
+      - TZ=America/Montevideo
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes: 
+  db-data:
+

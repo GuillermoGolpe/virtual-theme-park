@@ -1,0 +1,47 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="card-title text-center mb-4">Editar Perfil</h2>
+
+        <div *ngIf="saveSuccess()" class="alert alert-success">
+          Perfil actualizado con éxito!
+        </div>
+
+        <div *ngIf="saveError()" class="alert alert-danger">
+          Error actualizado el perfil.
+        </div>
+
+        <form *ngIf="profileForm !== null" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+          <div class="form-floating mb-3">
+            <input type="text" id="name" formControlName="name" class="form-control">
+            <label for="name">Nombre</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="text" id="lastName" formControlName="lastName" class="form-control">
+            <label for="lastName">Apellido</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="text" id="password" formControlName="password" class="form-control">
+            <label for="email">Contraseña</label>
+          </div>
+
+          <div class="mb-3" *ngIf="(currentUser$ | async)?.visitorProfile !== null">
+            <label for="dateOfBirth" class="form-label">Fecha de nacimiento</label>
+            <input type="date" id="dateOfBirth" formControlName="dateOfBirth" class="form-control">
+          </div>
+
+          <div class="d-grid mt-4">
+            <button type="submit" [disabled]="profileForm.invalid || !profileForm.touched" class="btn btn-primary btn-lg">
+              Guardar
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div *ngIf="result" class="modal-backdrop fade show" (click)="onClose()"></div>
+
+<div *ngIf="result" class="modal fade show" style="display: block;" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      
+      <div class="modal-body text-center p-5">
+        <i *ngIf="result.success" class="bi bi-check-circle-fill validation-icon text-success"></i>
+        <i *ngIf="!result.success" class="bi bi-x-octagon-fill validation-icon text-danger"></i>
+        
+        <h2 class="mt-4 mb-3">{{ result.title }}</h2>
+        <p class="lead text-muted">{{ result.message }}</p>
+
+        <button [class]="result.success ? 'btn btn-success' : 'btn btn-danger'" 
+                class="btn w-100 mt-3" 
+                (click)="onClose()">
+          Entendido
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

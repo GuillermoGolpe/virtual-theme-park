@@ -1,0 +1,67 @@
+<div *appHasRole="'Operator'" class="container mt-4 mb-5">
+  
+  <div class="row">
+    <div class="col-lg-8 offset-lg-2 col-xl-6 offset-xl-3">
+      
+      <h2 class="mb-4 text-center">Registrar Egreso de Atracción</h2>
+
+      <app-alert 
+        type="success" 
+        [message]="successMessage$ | async" 
+        (dismiss)="successMessage$.next(null)">
+      </app-alert>
+
+      <app-alert 
+        type="danger" 
+        [message]="errorMessage$ | async" 
+        (dismiss)="errorMessage$.next(null)">
+      </app-alert>
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <form [formGroup]="exitForm" (ngSubmit)="onSubmit()">
+            
+            <div class="mb-3">
+              <label for="attractionId" class="form-label">Atracción</label>
+              <select id="attractionId" 
+                      class="form-select" 
+                      formControlName="attractionId"
+                      [class.is-invalid]="exitForm.get('attractionId')?.invalid && exitForm.get('attractionId')?.touched">
+                <option value="" disabled>Seleccione una atracción...</option>
+                <option *ngFor="let att of attractions$ | async" [value]="att.id">
+                  {{ att.name }}
+                </option>
+              </select>
+              <div *ngIf="exitForm.get('attractionId')?.invalid && exitForm.get('attractionId')?.touched" 
+                   class="invalid-feedback">
+                Debe seleccionar una atracción.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="visitorId" class="form-label">GUID del Visitante</label>
+              <input type="text" 
+                     class="form-control" 
+                     id="visitorId"
+                     formControlName="visitorId"
+                     placeholder="Ingrese el GUID del visitante..."
+                     [class.is-invalid]="exitForm.get('visitorId')?.invalid && exitForm.get('visitorId')?.touched">
+              <div *ngIf="exitForm.get('visitorId')?.invalid && exitForm.get('visitorId')?.touched" 
+                   class="invalid-feedback">
+                Debe ingresar un GUID válido (36 caracteres).
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-warning w-100 mt-3" 
+                    [disabled]="exitForm.invalid || (isLoading$ | async)">
+              <span *ngIf="isLoading$ | async" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              {{ (isLoading$ | async) ? 'Registrando...' : 'Registrar Salida' }}
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

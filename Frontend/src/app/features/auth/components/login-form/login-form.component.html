@@ -1,0 +1,43 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="card-title text-center mb-4">Iniciar Sesión</h2>
+
+        <div *ngIf="loginError" class="alert alert-danger">
+          {{ loginError }}
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+          <div class="form-floating mb-3">
+            <input type="email" id="email" formControlName="email" class="form-control" 
+              [ngClass]="{ 'is-invalid': email?.invalid && email?.touched }" placeholder="nombre@ejemplo.com">
+            <label for="email">Correo electrónico</label>
+            <div *ngIf="email?.invalid && loginForm.get('email')?.touched" class="invalid-feedback">
+              <div *ngIf="email?.errors?.['required']">El correo electrónico es requerido.</div>
+              <div *ngIf="email?.errors?.['email']">Por favor, ingrese un correo electrónico válido.</div>
+            </div>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="password" id="password" formControlName="password" class="form-control" 
+              [ngClass]="{ 'is-invalid': password?.invalid && password?.touched }" placeholder="Contraseña">
+            <label for="password">Contraseña</label>
+            <div *ngIf="password?.invalid && loginForm.get('password')?.touched" class="invalid-feedback">
+              <div *ngIf="password?.errors?.['required']">La contraseña es requerida.</div>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary">
+              Iniciar Sesión
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

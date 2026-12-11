@@ -1,0 +1,36 @@
+<div *appHasRole="'Operator'" class="container mt-4 mb-5">
+  
+  <div class="container mt-4 mb-5">
+  
+  <h2 class="mb-4">Gestión de Incidencias</h2>
+
+  <app-alert 
+    type="success" 
+    [message]="successMessage$ | async" 
+    (dismiss)="successMessage$.next(null)">
+  </app-alert>
+  <app-alert 
+    type="danger" 
+    [message]="errorMessage$ | async" 
+    (dismiss)="errorMessage$.next(null)">
+  </app-alert>
+
+  <div class="row g-4">
+    
+    <div class="col-lg-5">
+      <app-incident-form
+        [attractions]="attractions$ | async"
+        [isLoading]="isFormLoading$ | async"
+        (submitIncident)="onSubmitIncident($event)">
+      </app-incident-form>
+    </div>
+
+    <div class="col-lg-7">
+      <app-incident-list
+        [incidents]="incidents$ | async"
+        [isLoading]="isListLoading$ | async"
+        (resolveIncident)="onResolveIncident($event)">
+      </app-incident-list>
+    </div>
+  </div>
+</div>
